@@ -110,57 +110,49 @@ Funcion retirar_dinero(saldo Por Referencia)
 	
 FinFuncion
 
-//esta es la funcion que nos sirve para salir del sistema, seguido nos pregunta si estamos seguros por si de casualidad le dimos click por error poder cancelar o proseguir
-Funcion salir_del_sistema
-	Limpiar Pantalla
-	Escribir "salir del sistena"
+//esta es la funcion que nos sirve para salir del sistema cuando seleccionamos la opcion 4 (salir del sistema) y le damos la opcion si
+Funcion salir_del_sistema_si
 	
-	Escribir "1-si"
-	Escribir "2-no"
-	Leer opcion
-	
-	Segun opcion hacer
-		1:  
-			//si la opcion es si salimos del sistema
-			Limpiar Pantalla
-			numero_para_finalizar_el_ciclo <- 2009
-			Escribir "saliendo del sistema."
-			Esperar 1 Segundos
-			Escribir "saliendo del sistema.."
-			Esperar 1 Segundos
-			Escribir "saliendo del sistema..."
-			Esperar 1 Segundos
-			
-			
-			
-			
-			
-			
-			Borrar Pantalla
-			Escribir "sistema cerrado con exito"
-			Esperar 3 Segundos
-			Borrar Pantalla
-		2:
-			//si la opcion es 2 volveremos al menu principal
-			Borrar Pantalla
-			
-			
-			
-			
-			
-	FinSegun
-FinFuncion
-
-//esta es la funcion para cerrar el programa al darle 0
-Funcion cerrar_programa_con_0
+	//si la opcion es si salimos del sistema
 	Limpiar Pantalla
-	numero_para_finalizar_el_ciclo<-2009
+	numero_para_finalizar_el_ciclo <- 2009
 	Escribir "saliendo del sistema."
 	Esperar 1 Segundos
 	Escribir "saliendo del sistema.."
 	Esperar 1 Segundos
 	Escribir "saliendo del sistema..."
 	Esperar 1 Segundos
+	
+	Borrar Pantalla
+	Escribir "sistema cerrado con exito"
+	Esperar 3 Segundos
+	Borrar Pantalla
+	
+FinFuncion
+
+
+//esta funcion es la encargada de volver al menu principal si seleccionamos la opcion no en el numero 4 (salir del sistema)
+funcion salir_del_sistema_no
+	//si la opcion es 2 volveremos al menu principal
+	Borrar Pantalla
+FinFuncion
+
+
+//esta es la funcion para cerrar el programa al darle 0
+Funcion cerrar_programa_con_0
+	Limpiar Pantalla
+	numero_para_finalizar_el_ciclo <- 2009
+	Escribir "saliendo del sistema."
+	Esperar 1 Segundos
+	Escribir "saliendo del sistema.."
+	Esperar 1 Segundos
+	Escribir "saliendo del sistema..."
+	Esperar 1 Segundos
+	
+	Borrar Pantalla
+	Escribir "sistema cerrado con exito"
+	Esperar 3 Segundos
+	Borrar Pantalla
 FinFuncion
 
 
@@ -220,9 +212,21 @@ Algoritmo cuenta_bancaria
 					retirar_dinero(saldo)
 					
 				4:
-					salir_del_sistema
-					
 					Limpiar Pantalla
+					Escribir "salir del sistena"
+					
+					Escribir "1-si"
+					Escribir "2-no"
+					Leer opcion
+					Segun opcion hacer
+						1:
+							salir_del_sistema_si
+							numero_para_finalizar_el_ciclo<-2009
+							
+						2:
+							salir_del_sistema_no
+							
+					FinSegun
 				0: 
 					cerrar_programa_con_0
 					numero_para_finalizar_el_ciclo<-2009
